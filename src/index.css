@@ -1,0 +1,240 @@
+
+:root {
+  --selim-primary: #6366f1;
+  --selim-primary-hover: #4f46e5;
+  --selim-text: #18181b;
+  --selim-muted: #71717a;
+  --selim-border: #e4e4e7;
+  --selim-surface: #ffffff;
+  --selim-radius: 10px;
+  --selim-font: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+}
+
+/* Base */
+
+.selim-button,
+.selim-badge,
+.selim-card {
+  font-family: var(--selim-font);
+}
+
+/* Button */
+
+.selim-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid transparent;
+  border-radius: var(--selim-radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.selim-button:focus-visible {
+  outline: 3px solid rgba(99, 102, 241, 0.3);
+  outline-offset: 2px;
+}
+
+.selim-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.selim-button--sm {
+  min-height: 32px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.selim-button--md {
+  min-height: 40px;
+  padding: 9px 16px;
+  font-size: 14px;
+}
+
+.selim-button--lg {
+  min-height: 48px;
+  padding: 12px 22px;
+  font-size: 16px;
+}
+
+.selim-button--primary {
+  color: #ffffff;
+  background: var(--selim-primary);
+}
+
+.selim-button--primary:hover:not(:disabled) {
+  background: var(--selim-primary-hover);
+  transform: translateY(-1px);
+}
+
+.selim-button--secondary {
+  color: var(--selim-text);
+  background: #f4f4f5;
+}
+
+.selim-button--secondary:hover:not(:disabled) {
+  background: #e4e4e7;
+}
+
+.selim-button--outline {
+  color: var(--selim-text);
+  background: transparent;
+  border-color: var(--selim-border);
+}
+
+.selim-button--outline:hover:not(:disabled) {
+  background: #f4f4f5;
+  border-color: #a1a1aa;
+}
+
+.selim-button--ghost {
+  color: var(--selim-muted);
+  background: transparent;
+}
+
+.selim-button--ghost:hover:not(:disabled) {
+  color: var(--selim-text);
+  background: #f4f4f5;
+}
+
+.selim-button--danger {
+  color: #ffffff;
+  background: #dc2626;
+}
+
+.selim-button--danger:hover:not(:disabled) {
+  background: #b91c1c;
+}
+
+.selim-button--full {
+  width: 100%;
+}
+
+/* Badge */
+
+.selim-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  width: fit-content;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.selim-badge--sm {
+  padding: 3px 8px;
+  font-size: 11px;
+}
+
+.selim-badge--md {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+.selim-badge--lg {
+  padding: 7px 12px;
+  font-size: 14px;
+}
+
+.selim-badge--default {
+  color: #52525b;
+  background: #f4f4f5;
+}
+
+.selim-badge--primary {
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+.selim-badge--success {
+  color: #15803d;
+  background: #dcfce7;
+}
+
+.selim-badge--warning {
+  color: #a16207;
+  background: #fef9c3;
+}
+
+.selim-badge--danger {
+  color: #b91c1c;
+  background: #fee2e2;
+}
+
+.selim-badge--info {
+  color: #0369a1;
+  background: #e0f2fe;
+}
+
+.selim-badge__dot {
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Card */
+
+.selim-card {
+  box-sizing: border-box;
+  width: 100%;
+  color: var(--selim-text);
+  background: var(--selim-surface);
+  border-radius: 14px;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.selim-card--none {
+  padding: 0;
+}
+
+.selim-card--sm {
+  padding: 12px;
+}
+
+.selim-card--md {
+  padding: 20px;
+}
+
+.selim-card--lg {
+  padding: 28px;
+}
+
+.selim-card--bordered {
+  border: 1px solid var(--selim-border);
+}
+
+.selim-card--hoverable:hover {
+  transform: translateY(-3px);
+  border-color: #c7d2fe;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .selim-button,
+  .selim-card {
+    transition: none;
+  }
+
+  .selim-button:hover,
+  .selim-card--hoverable:hover {
+    transform: none;
+  }
+}

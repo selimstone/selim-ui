@@ -43,15 +43,5 @@ jobs:
       - name: Build
         run: npm run build
 
-      - name: Prepare npm package
-        run: |
-          node -e "
-            const fs = require('fs');
-            const p = JSON.parse(fs.readFileSync('package.json', 'utf8'));
-            p.name = '@seliimstone/ui';
-            delete p.publishConfig;
-            fs.writeFileSync('package.json', JSON.stringify(p, null, 2) + '\n');
-          "
-
       - name: Publish to npm
         run: npm publish --access public
